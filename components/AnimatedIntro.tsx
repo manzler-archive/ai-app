@@ -1,6 +1,7 @@
-import Colors from "@/constants/colors";
-import { memo } from "react";
 import { StyleSheet, useWindowDimensions } from "react-native";
+import React from "react";
+import { ReText } from "react-native-redash";
+import colors from "@/constants/colors";
 import Animated, {
   interpolate,
   interpolateColor,
@@ -11,33 +12,32 @@ import Animated, {
   withDelay,
   withTiming,
 } from "react-native-reanimated";
-import { ReText } from "react-native-redash";
 
 const content = [
   {
     title: "Let's create.",
-    bg: Colors.lime,
-    fontColor: Colors.pink,
+    bg: colors.lime,
+    fontColor: colors.pink,
   },
   {
     title: "Let's brainstorm.",
-    bg: Colors.brown,
-    fontColor: Colors.sky,
+    bg: colors.brown,
+    fontColor: colors.sky,
   },
   {
     title: "Let's discover.",
-    bg: Colors.orange,
-    fontColor: Colors.blue,
+    bg: colors.orange,
+    fontColor: colors.blue,
   },
   {
     title: "Let's go.",
-    bg: Colors.teal,
-    fontColor: Colors.yellow,
+    bg: colors.teal,
+    fontColor: colors.yellow,
   },
   {
     title: "ChatGPT.",
-    bg: Colors.green,
-    fontColor: Colors.pink,
+    bg: colors.green,
+    fontColor: colors.pink,
   },
 ];
 
@@ -51,7 +51,11 @@ const AnimatedIntro = () => {
   const isAtStart = useSharedValue(true);
   const labelWidth = useSharedValue(0);
   const canGoToNext = useSharedValue(false);
-  const didPlay = useSharedValue(false);
+
+  const text = useDerivedValue(() => {
+    const index = currentIndex.value;
+    return content[index].title;
+  }, [currentIndex]);
 
   const newColorIndex = useDerivedValue(() => {
     if (!isAtStart.value) {
@@ -133,11 +137,6 @@ const AnimatedIntro = () => {
     ],
   }));
 
-  const text = useDerivedValue(() => {
-    const index = currentIndex.value;
-    return content[index].title;
-  }, [currentIndex]);
-
   useAnimatedReaction(
     () => labelWidth.value,
     (newWidth) => {
@@ -175,8 +174,8 @@ const AnimatedIntro = () => {
             (finished) => {
               if (finished) {
                 currentIndex.value = (currentIndex.value + 1) % content.length;
+                labelWidth.value = 0;
                 isAtStart.value = true;
-                didPlay.value = false;
               }
             }
           )
@@ -202,6 +201,8 @@ const AnimatedIntro = () => {
     </Animated.View>
   );
 };
+
+export default AnimatedIntro;
 
 const styles = StyleSheet.create({
   wrapper: {
@@ -235,4 +236,3 @@ const styles = StyleSheet.create({
     marginTop: 300,
   },
 });
-export default memo(AnimatedIntro);

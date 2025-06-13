@@ -1,10 +1,9 @@
-import AnimatedIntro from "@/components/AnimatedIntro";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Text } from "react-native";
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <AnimatedIntro />
+      <Text>index</Text>
     </View>
   );
 }

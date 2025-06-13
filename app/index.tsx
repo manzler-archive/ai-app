@@ -1,9 +1,10 @@
-import { View, StyleSheet, Text } from "react-native";
+import BottomLoginSheet from "@/components/BottomLoginSheet";
+import { View, StyleSheet } from "react-native";
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>index</Text>
+      <BottomLoginSheet />
     </View>
   );
 }

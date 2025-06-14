@@ -1,8 +1,17 @@
+import AuthProvider from "@/providers/AuthProviders";
 import Ionicons from "@expo/vector-icons/build/Ionicons";
 import { router, Stack } from "expo-router";
 import { TouchableOpacity } from "react-native";
 
-export default function RootLayout() {
+const RootLayout = () => {
+  return (
+    <AuthProvider>
+      <RootLayoutNav />
+    </AuthProvider>
+  );
+};
+
+function RootLayoutNav() {
   return (
     <Stack>
       <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -20,3 +29,5 @@ export default function RootLayout() {
     </Stack>
   );
 }
+
+export default RootLayout;

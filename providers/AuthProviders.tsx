@@ -12,14 +12,14 @@ type AuthContextType = {
   session: Session | null;
   user: User | undefined;
   isAuthenticated: boolean;
-  isLoading: boolean;
+  isLoaded: boolean;
 };
 
 const AuthContext = createContext<AuthContextType>({
   session: null,
   user: undefined,
   isAuthenticated: false,
-  isLoading: true,
+  isLoaded: true,
 });
 
 export default function AuthProvider({ children }: PropsWithChildren) {
@@ -49,7 +49,7 @@ export default function AuthProvider({ children }: PropsWithChildren) {
         session,
         user: session?.user,
         isAuthenticated: !!session?.user && !session?.user.is_anonymous,
-        isLoading: loading,
+        isLoaded: !loading,
       }}
     >
       {children}

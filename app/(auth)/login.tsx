@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -13,12 +14,41 @@ import React, { useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { defaultStyles } from "@/constants/styles";
 import colors from "@/constants/colors";
+import { supabase } from "@/lib/supabase";
 
 const Page = () => {
   const { type } = useLocalSearchParams();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const handleLogin = async () => {
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    setLoading(false);
+
+    if (error) {
+      Alert.alert("Error", error.message);
+    }
+  };
+
+  const handleSignUp = async () => {
+    setLoading(true);
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+    });
+
+    setLoading(false);
+
+    if (error) {
+      Alert.alert("Error", error.message);
+    }
+  };
 
   return (
     <KeyboardAvoidingView
@@ -61,11 +91,17 @@ const Page = () => {
       </View>
 
       {type === "login" ? (
-        <TouchableOpacity style={[defaultStyles.btn, styles.btnPrimary]}>
+        <TouchableOpacity
+          style={[defaultStyles.btn, styles.btnPrimary]}
+          onPress={handleLogin}
+        >
           <Text style={styles.btnPrimaryText}>Login</Text>
         </TouchableOpacity>
       ) : (
-        <TouchableOpacity style={[defaultStyles.btn, styles.btnPrimary]}>
+        <TouchableOpacity
+          style={[defaultStyles.btn, styles.btnPrimary]}
+          onPress={handleSignUp}
+        >
           <Text style={styles.btnPrimaryText}>Sign up</Text>
         </TouchableOpacity>
       )}

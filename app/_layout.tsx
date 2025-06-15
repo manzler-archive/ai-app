@@ -1,7 +1,7 @@
-import AuthProvider from "@/providers/AuthProviders";
-import Ionicons from "@expo/vector-icons/build/Ionicons";
-import { router, Stack } from "expo-router";
-import { TouchableOpacity } from "react-native";
+import AuthProvider, { useAuth } from "@/providers/AuthProviders";
+import { Slot, SplashScreen } from "expo-router";
+import { useEffect } from "react";
+import { useFonts } from "expo-font";
 
 const RootLayout = () => {
   return (
@@ -12,22 +12,18 @@ const RootLayout = () => {
 };
 
 function RootLayoutNav() {
-  return (
-    <Stack>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen
-        name="login"
-        options={{
-          presentation: "modal",
-          headerLeft: () => (
-            <TouchableOpacity onPress={() => router.back()}>
-              <Ionicons name="close-outline" size={28} color="black" />
-            </TouchableOpacity>
-          ),
-        }}
-      />
-    </Stack>
-  );
+  const [loaded] = useFonts({
+    Robotos: require("../assets/fonts/Roboto.ttf"),
+  });
+  const { isLoaded } = useAuth();
+
+  useEffect(() => {
+    if (loaded && isLoaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [loaded, isLoaded]);
+
+  return <Slot />;
 }
 
 export default RootLayout;

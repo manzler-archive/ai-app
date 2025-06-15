@@ -8,7 +8,7 @@ const Layout = () => {
   const { isAuthenticated } = useAuth();
 
   if (isAuthenticated) {
-    return <Redirect href="/(protected)" />;
+    return <Redirect href="/(protected)/(drawer)" />;
   }
 
   return (

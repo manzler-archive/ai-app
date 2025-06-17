@@ -13,6 +13,14 @@ const Layout = () => {
   return (
     <Stack>
       <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="(modal)/settings"
+        options={{
+          presentation: "modal",
+          headerTitle: "Settings",
+          headerLargeTitle: true,
+        }}
+      />
     </Stack>
   );
 };
